@@ -1,10 +1,10 @@
 /*
  * The "On screen" videos on the homepage.
- * Each visit to / gets four videos picked at random from Al's YouTube Shorts.
- * The list comes from YouTube's public feed for the channel's Shorts and is cached for an hour,
- * so a new Short appears on the site within the hour without any change here.
+ * Each visit to / gets four videos picked at random from Al's YouTube playlist "My Updates".
+ * The list comes from YouTube's public feed for that playlist and is cached for an hour,
+ * so a video added to the playlist appears on the site within the hour without any change here.
  */
-const FEED = 'https://www.youtube.com/feeds/videos.xml?playlist_id=UUSHWCz2OYrFCg9iOotgTa33Hw';
+const FEED = 'https://www.youtube.com/feeds/videos.xml?playlist_id=PLCHznjhgQ-N8';
 const SHOW = 4;
 // Never show these, whatever the feed says.
 const EXCLUDE = new Set(['KioZhwjxHEU']);
@@ -26,7 +26,7 @@ const clean = t => decode(t).replace(/(^|\s)#[\p{L}\p{N}_]+/gu, '').replace(/\s+
 
 async function list(ctx) {
   const cache = caches.default;
-  const key = new Request('https://alkags.me/__cache/shorts-v1');
+  const key = new Request('https://alkags.me/__cache/my-updates-v1');
   const hit = await cache.match(key);
   if (hit) return hit.json();
   let items = [];

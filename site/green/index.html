@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The forest | Al Kags</title>
+<title>The hundred-acre forest | Al Kags</title>
 <meta name="description" content="Al Kags is planting a hundred acres of trees. Why he is doing it, how far the planting has come, the people helping, and how you can support the forest.">
 <link rel="canonical" href="https://alkags.me/green/">
 <meta name="theme-color" content="#F7F4EC">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Al Kags">
-<meta property="og:title" content="The forest | Al Kags">
+<meta property="og:title" content="The hundred-acre forest | Al Kags">
 <meta property="og:description" content="Al Kags is planting a hundred acres of trees. Why he is doing it, how far the planting has come, the people helping, and how you can support the forest.">
 <meta property="og:url" content="https://alkags.me/green/">
 <meta property="og:image" content="https://alkags.me/assets/img/og-al-kags.jpg">
@@ -27,99 +27,110 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/css/green.css?v=20261204a">
+<link rel="stylesheet" href="/css/green.css?v=20261204c">
 </head>
 <body>
 <div class="page">
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="bar bar-flat gr-bar">
-<a href="/" class="mark" aria-label="Al Kags, home"><img src="/assets/logos/al-kags-signature-white.png" alt="Al Kags" width="132" height="88"></a>
+<header class="bar bar-flat">
+<a href="/" class="mark" aria-label="Al Kags, home"><img src="/assets/logos/al-kags-signature-black.png" alt="Al Kags" width="132" height="88"></a>
 <nav class="navfull" aria-label="Main">
 <a class="nav" href="/#work">Work with Al</a>
 <a class="nav" href="/speaking/">Speaking</a>
 <a class="nav" href="/chanzo/">Chanzo</a>
 <a class="nav" href="https://akags.substack.com/">Blog</a>
 <a class="nav" href="/publications/">Papers</a>
-<a class="btn btn-sun sm" href="/#book">Book Al</a>
+<a class="btn btn-ink sm" href="/#book">Book Al</a>
 </nav>
 <details class="navmenu">
-<summary class="btn btn-sun sm">Menu</summary>
+<summary class="btn btn-ink sm">Menu</summary>
 <div class="drawer">
 <a href="/#work">Work with Al</a><a href="/speaking/">Speaking</a><a href="/chanzo/">Chanzo</a><a href="https://akags.substack.com/">Blog</a><a href="/publications/">Papers</a><a href="/#book">Book Al</a>
 </div>
 </details>
 </header>
 
-<main id="main">
-<section class="gr-hero" aria-labelledby="gr-h">
-<div class="wrap gr-hero-in">
-<div class="gr-hero-copy">
-<p class="lbl c-sun">The forest</p>
-<h1 class="gr-h1" id="gr-h">A hundred acres, planted tree by tree.</h1>
-<p class="gr-lede">Some arguments are best made with trees. This page keeps count of one, from the first seedling to the hundredth acre.</p>
-<div class="ctas"><a class="btn btn-sun" href="#support">Support the forest</a><a class="btn gr-btn-line" href="#progress">See the progress</a></div>
+<main id="main" class="gr">
+<section class="wrap gr-top" aria-labelledby="gr-h">
+<p class="lbl gr-kicker">The hundred-acre forest <span aria-hidden="true">·</span> a ledger kept in the open</p>
+<h1 id="gr-h" class="gr-count"><span class="gr-big">6,333</span><span class="gr-of">trees in the ground, of 50,000.</span></h1>
+<p class="gr-motto">Every tree counts.</p>
+</section>
+
+<section class="gr-field" aria-labelledby="gr-field-h">
+<h2 class="vh" id="gr-field-h">Every tree in the plan</h2>
+<div class="gr-field-box">
+<canvas id="field" hidden data-total="50000" data-planted="6333" data-lost="908" role="img" aria-label="Fifty thousand marks, one for each tree in the plan. 6,333 are planted, shown in green, and 908 of those were lost, shown in red. The rest are still to plant."></canvas>
 </div>
-<dl class="gr-count">
-<div><dt class="lbl">Trees planted</dt><dd class="gr-num" data-fill="trees">[0,000]</dd></div>
-<div><dt class="lbl">Acres planted, of 100</dt><dd class="gr-num" data-fill="acres">[00]</dd></div>
-<div><dt class="lbl">Count last updated</dt><dd class="gr-num gr-num-s" data-fill="updated">[Month Year]</dd></div>
-</dl>
+<div class="wrap gr-legend">
+<p><span class="gr-k gr-k-live" aria-hidden="true"></span><b>5,425</b> growing</p>
+<p><span class="gr-k gr-k-lost" aria-hidden="true"></span><b>908</b> lost to drought, grazing and the rest</p>
+<p><span class="gr-k gr-k-todo" aria-hidden="true"></span><b>43,667</b> still to plant</p>
+<p class="gr-asat">One mark per tree. Count as at 21 March 2025.</p>
 </div>
 </section>
 
-<section class="wrap gr-why" aria-labelledby="gr-why">
-<p class="lbl c-lat">Why a forest</p>
-<h2 class="h-l" id="gr-why">[Al’s headline on why he is planting it.]</h2>
-<div class="gr-why-body">
-<p class="body">[Al, in his own words: why trees, why a hundred acres, and what the forest should be in twenty years.]</p>
-<p class="body">[A second paragraph: what the forest proves that an essay cannot.]</p>
+<section class="wrap gr-why" aria-labelledby="gr-why-h">
+<p class="lbl c-lat">Why</p>
+<h2 class="gr-h2" id="gr-why-h">The land was woodland, until it was cut for charcoal.</h2>
+<div class="gr-cols">
+<p class="body">The rains have thinned and the drought ran long. Al set out to put the trees back: a hundred acres at about five hundred trees an acre, mixing indigenous trees with fast growers such as neem and moringa, and fruit and nut trees such as mango and cashew.</p>
+<p class="body">He is paying for it from his savings and with friends, so it grows slowly, an acre at a time. He calls it a grand experiment, and he does not yet know how it will go. Planting alone will not fix the climate, he writes, but tree cover is where the conversation should start.</p>
 </div>
 </section>
 
-<section class="gr-prog" id="progress" aria-labelledby="gr-prog">
-<div class="wrap gr-prog-in">
-<div class="gr-prog-copy">
-<p class="lbl c-sun">Progress</p>
-<h2 class="h-l" id="gr-prog">One square for every acre.</h2>
-<p class="body c-soft">Each square fills in as its acre is planted. The count is updated after every planting.</p>
-<ul class="gr-key">
-<li><span class="gr-sw gr-sw-done" aria-hidden="true"></span>Planted</li>
-<li><span class="gr-sw gr-sw-now" aria-hidden="true"></span>Being planted now</li>
-<li><span class="gr-sw" aria-hidden="true"></span>Still to plant</li>
-</ul>
+<section class="gr-seen" aria-labelledby="gr-seen-h">
+<div class="wrap">
+<p class="lbl c-sun">What the first acres have done</p>
+<h2 class="gr-h2" id="gr-seen-h">Already, the land is answering.</h2>
+<ol class="gr-signs">
+<li><span class="gr-n">01</span><p>The air is cooler around the planted patches.</p></li>
+<li><span class="gr-n">02</span><p>The soil holds its moisture longer.</p></li>
+<li><span class="gr-n">03</span><p>Neighbours have asked for seedlings and begun planting their own land.</p></li>
+</ol>
 </div>
-<figure class="gr-map">
-<ol class="gr-acres" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ol>
-<figcaption class="vh">A map of the hundred acres: [00] planted, [00] being planted now, [00] still to plant.</figcaption>
+</section>
+
+<section class="wrap gr-acres" aria-labelledby="gr-acres-h">
+<p class="lbl c-lat">The acres so far</p>
+<h2 class="gr-h2" id="gr-acres-h">An acre has a name once someone plants it.</h2>
+<ol class="gr-deeds">
+<li class="gr-deed"><span class="gr-deed-no">Acre 1</span><span class="gr-deed-t">The first acre</span><span class="gr-deed-d">333 trees, planted with Elphic Tossi and the One Million Trees 4 Kilifi team.</span></li>
+<li class="gr-deed"><span class="gr-deed-no">Acre 2</span><span class="gr-deed-t">Jasmine’s acre</span><span class="gr-deed-d">Planted with Tom Orrell and named for his daughter.</span></li>
+<li class="gr-deed"><span class="gr-deed-no">Acres 3 and 4</span><span class="gr-deed-t">[Names to come]</span><span class="gr-deed-d">[Who planted them, and when.]</span></li>
+<li class="gr-deed gr-deed-open"><span class="gr-deed-no">Acres 5 to 100</span><span class="gr-deed-t">Unnamed</span><span class="gr-deed-d"><a href="#support">Plant one and give it a name.</a></span></li>
+</ol>
+</section>
+
+<section class="gr-people" aria-labelledby="gr-people-h">
+<div class="wrap">
+<p class="lbl c-sun">The people planting</p>
+<h2 class="gr-h2" id="gr-people-h">Nobody grows a forest alone.</h2>
+<figure class="gr-quote">
+<blockquote><p>“You can make that wherever you are.”</p></blockquote>
+<figcaption><span class="gr-name">Prof. Monica Kerretts-Makau</span>, who with her husband turned a one-hectare plot into gardens</figcaption>
 </figure>
-</div>
-</section>
-
-<section class="wrap gr-people" aria-labelledby="gr-people">
-<p class="lbl c-lat">The people planting</p>
-<h2 class="h-l" id="gr-people">The forest is not one man’s work.</h2>
-<ul class="gr-quotes">
-<li><blockquote><p>“[A line from a contributor about why they planted or gave.]”</p></blockquote><p class="gr-who"><span class="gr-name">[Name]</span><span class="gr-role">[How they contributed]</span></p></li>
-<li><blockquote><p>“[A line from a contributor about why they planted or gave.]”</p></blockquote><p class="gr-who"><span class="gr-name">[Name]</span><span class="gr-role">[How they contributed]</span></p></li>
-<li><blockquote><p>“[A line from a contributor about why they planted or gave.]”</p></blockquote><p class="gr-who"><span class="gr-name">[Name]</span><span class="gr-role">[How they contributed]</span></p></li>
+<ul class="gr-register">
+<li><span class="gr-name">Elphic Tossi</span><span class="gr-role">Teacher, who with the One Million Trees 4 Kilifi team raises the seedlings and plants them</span><q class="gr-q">[A line from Elphic]</q></li>
+<li><span class="gr-name">Tom Orrell</span><span class="gr-role">Planted Jasmine’s acre</span><q class="gr-q">[A line from Tom]</q></li>
+<li><span class="gr-name">Mzee Kahindi</span><span class="gr-role">Taught which trees belong on this land, and which shelter the rest</span><q class="gr-q">[A line from Mzee Kahindi]</q></li>
+<li><span class="gr-name">Samson</span><span class="gr-role">Kenya Forest Service, on what to plant and what to avoid</span></li>
+<li><span class="gr-name">Angel Kyalo</span><span class="gr-role">The Green Halo Initiative</span></li>
+<li><span class="gr-name">Oliver Kagwe</span><span class="gr-role">Thellesi Trust</span></li>
 </ul>
-<p class="gr-also lbl">Also planting: [Name], [Name], [Name]</p>
+</div>
 </section>
 
-<section class="gr-support" id="support" aria-labelledby="gr-sup">
-<div class="wrap gr-support-in">
-<div>
-<p class="lbl c-sun">Support the forest</p>
-<h2 class="h-xl" id="gr-sup">A forest is a long conversation. Join it.</h2>
-</div>
+<section class="wrap gr-support" id="support" aria-labelledby="gr-sup-h">
+<p class="lbl c-lat">Plant with Al</p>
+<h2 class="gr-h2 gr-h2-big" id="gr-sup-h">And that is a future worth growing.</h2>
 <ul class="gr-ways">
-<li><h3 class="way-t">[Way to support, such as sponsor trees]</h3><p>[One line on what it pays for.]</p></li>
-<li><h3 class="way-t">[Way to support, such as plant a day]</h3><p>[One line on what it involves.]</p></li>
-<li><h3 class="way-t">[Way to support, such as partner on a season]</h3><p>[One line on who it suits.]</p></li>
+<li><span class="gr-way-t">Name an acre</span><span>Fund the planting of a whole acre, as Tom did for Jasmine’s, and give it a name.</span></li>
+<li><span class="gr-way-t">Give seedlings</span><span>[Al to confirm: what a gift of seedlings pays for.]</span></li>
+<li><span class="gr-way-t">Come and plant</span><span>[Al to confirm: planting days and how to join one.]</span></li>
 </ul>
-<a class="btn btn-sun" href="/#book">Tell Al how you would like to help</a>
-</div>
+<a class="btn btn-ink" href="/#book">Tell Al how you would like to help</a>
 </section>
 </main>
 
@@ -131,6 +142,7 @@
 <div class="wrap foot-base"><span>© Al Kags 2026</span><span>East Africa Time</span></div>
 </footer>
 </div>
-<script src="/js/main.js?v=20261204l" defer></script>
+<script src="/js/green.js?v=20261204b" defer></script>
+<script src="/js/main.js?v=20261204m" defer></script>
 </body>
 </html>

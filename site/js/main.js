@@ -94,7 +94,7 @@ Array.prototype.forEach.call(document.querySelectorAll('.reels'), function (list
     a.parentNode.replaceChild(box, a);
     f.focus();
   });
-})();
+});
 
 
 /* Speaking page: play a video in place, falling back to the standard thumbnail when no high-resolution one exists. */

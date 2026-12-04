@@ -35,7 +35,7 @@ Literata is now served from the site itself, so the pages make no requests to Go
 
 ## Before switching alkags.me over
 
-- **Decide where the old essays go.** `_redirects` currently sends all 417 old posts, the category and tag archives and old uploads to `https://archive.alkags.me`, which assumes the WordPress site stays up there. Set that subdomain up on the current host first. If the essays should go somewhere else, change `ARCHIVE` in `migration/build-redirects.py` and run `python3 migration/build-redirects.py`.
+- **Old essays now go to Substack.** `_redirects` sends 410 of the 417 old WordPress posts to their imported posts on `https://akags.substack.com/p/...`. The 7 with no Substack match (listed in `NOT_ON_SUBSTACK` in `migration/build-redirects.py`), the poetry and other writing pages, and the old category, tag, author and upload addresses go to `https://akags.substack.com/archive`. If Substack moves to alkags.blog, change `SUBSTACK` there and run `python3 migration/build-redirects.py`.
 - Sign off the facts listed under "Confirm with Al before launch" in `CLAUDE.md`, including the booking confirmation wording.
 - Approve the new wording that the build needed: the 404 page ("This page is not here." / "It may have moved when this site was rebuilt.") and the form's error messages in `functions/api/book.js` and `site/js/main.js`.
 - The live manifesto's colophon reads "© Al Kags · Nairobi · MMXXVI". The new page leaves out that line, because the brief says the site never names a city.

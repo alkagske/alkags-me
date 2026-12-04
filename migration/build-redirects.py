@@ -1,13 +1,28 @@
 #!/usr/bin/env python3
 """Writes site/_redirects from the old WordPress sitemap of alkags.me (read 1 December 2026).
 
-ARCHIVE is where the old essays live after the switch. It is the one open decision:
-by default it assumes the WordPress site keeps running at archive.alkags.me.
-Change it and run `python3 migration/build-redirects.py` again.
+Al imported every WordPress post into Substack. Each old post address goes to its Substack
+post (matched by slug against akags.substack.com/sitemap.xml on 4 December 2026). Substack
+dropped the "-2" that WordPress added to numeric slugs. Posts with no Substack match, the
+writing pages, and the category, tag, author and upload addresses go to the Substack archive.
+Run `python3 migration/build-redirects.py` after changing anything here.
 """
 import pathlib
-ARCHIVE = 'https://archive.alkags.me'
+import re
 SUBSTACK = 'https://akags.substack.com'
+ARCHIVE = f'{SUBSTACK}/archive'
+# old posts with no matching Substack post
+NOT_ON_SUBSTACK = {'secrets-of-the-serpents', 'the-stone-of-the-flames', 'scent-in-the-voyages', '1338-2',
+                   '6-lessons-we-have-learnt-at-the-open-institute', 'finding-my-fingers',
+                   'check-your-voter-registration-status-usisleki'}
+
+def substack(slug):
+    if slug in NOT_ON_SUBSTACK:
+        return ARCHIVE
+    if re.fullmatch(r'\d+-2', slug):
+        slug = slug[:-2]
+    return f'{SUBSTACK}/p/{slug}'
+
 here = pathlib.Path(__file__).resolve().parent
 posts = [l.strip() for l in (here / 'wordpress-posts.txt').read_text().splitlines() if l.strip()]
 
@@ -29,12 +44,12 @@ out += [f'/{p}/ / 301' for p in home]
 out += [f'/{p}/ /#book 301' for p in book]
 out += [f'/{p}/ /#work 301' for p in work]
 out += [f'/{p}/ {SUBSTACK}/ 301' for p in blog]
-out += [f'/{p}/ {ARCHIVE}/{p}/ 301' for p in writing_pages]
+out += [f'/{p}/ {ARCHIVE} 301' for p in writing_pages]
 out += ['', '# Feeds', f'/feed/ {SUBSTACK}/feed 301', f'/feed {SUBSTACK}/feed 301', f'/comments/feed/ {SUBSTACK}/feed 301']
 out += ['', f'# {len(posts)} essays and posts']
-out += [f'/{s}/ {ARCHIVE}/{s}/ 301' for s in posts]
-out += ['', '# Archives and uploaded files', f'/category/* {ARCHIVE}/category/:splat 301', f'/tag/* {ARCHIVE}/tag/:splat 301',
-        f'/author/* {ARCHIVE}/author/:splat 301', f'/wp-content/uploads/* {ARCHIVE}/wp-content/uploads/:splat 301', '']
+out += [f'/{s}/ {substack(s)} 301' for s in posts]
+out += ['', '# Archives and uploaded files', f'/category/* {ARCHIVE} 301', f'/tag/* {ARCHIVE} 301',
+        f'/author/* {ARCHIVE} 301', f'/wp-content/uploads/* {ARCHIVE} 301', '']
 # Cloudflare matches paths exactly, so cover each old address with and without its closing slash.
 full = []
 for l in out:

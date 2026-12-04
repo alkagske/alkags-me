@@ -202,3 +202,14 @@ figcaption{font-family:'General Sans',sans-serif;font-weight:500;font-size:14px;
 .paper:nth-child(even) .paper-cover::before{background:#0F3D4A}
 @media (max-width:900px){.paper{grid-template-columns:1fr}.paper-cover{max-width:420px}}
 @media (prefers-reduced-motion:reduce){.paper-cover img{transition:none}}
+
+/* organisations Al is involved with */
+.orgs{display:flex;flex-wrap:wrap;align-items:center;gap:18px 44px;margin-top:48px}
+.org{position:relative;display:inline-flex;align-items:center;min-height:56px;color:#F7F4EC;text-decoration:none}
+.org img{display:block;width:auto;filter:brightness(0) invert(.96);opacity:.8;transition:opacity .2s}
+.org:hover img,.org:focus-visible img{opacity:1}
+.org:focus-visible{outline:2px solid #EAAA17;outline-offset:6px}
+.o-oi img{height:24px}.o-ash img{height:44px}.o-pw img{height:34px}.o-sdg img{height:32px}.o-tco img{height:36px}.o-gf img{height:54px}
+.org-tip{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translate(-50%,4px);background:#F7F4EC;color:#141414;font-family:'General Sans',sans-serif;font-weight:500;font-size:13px;line-height:1.3;white-space:nowrap;padding:7px 11px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:2}
+.org:hover .org-tip,.org:focus-visible .org-tip{opacity:1;transform:translate(-50%,0)}
+@media (hover:none){.orgs{gap:24px 36px}.org{flex-direction:column;align-items:flex-start;justify-content:flex-end}.org-tip{position:static;transform:none;opacity:.75;background:none;color:inherit;padding:8px 0 0;font-weight:400;font-size:12px;white-space:normal}}

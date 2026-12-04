@@ -1,21 +1,25 @@
 /* The hundred-acre forest (/green/). A ledger: the count, every tree as a mark, the acres as deeds, the people as a register. */
 .gr{--leaf:#1E4D2B}
-.gr-top{padding-top:clamp(40px,6vw,88px);padding-bottom:clamp(20px,3vw,36px)}
+.gr-top{position:relative;min-height:min(92vh,900px);display:flex;background:linear-gradient(#F7F4EC 0,#F7F4EC 30%,#EFE3C8 68%,#F7F4EC 68.1%)}
+.gr-scene{position:absolute;inset:0}
+.gr-scene canvas{display:block;width:100%;height:100%}
+.gr-top-in{position:relative;width:100%;padding-top:clamp(28px,4vw,56px);padding-bottom:40px}
 .gr-kicker{color:#A8432A}
-.gr-count{margin:18px 0 0;font-weight:300;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .35em}
-.gr-big{font-family:Zodiak,serif;font-weight:300;font-size:clamp(112px,27vw,400px);line-height:.8;letter-spacing:-.05em;color:var(--leaf);font-variant-numeric:lining-nums}
-.gr-of{padding-top:.35em;font-family:Zodiak,serif;font-size:clamp(26px,3.4vw,52px);line-height:1.05;letter-spacing:-.01em;max-width:12ch}
-.gr-motto{font-family:Zodiak,serif;font-style:italic;font-size:clamp(22px,2.2vw,32px);margin-top:clamp(18px,2.4vw,30px);border-top:2px solid #141414;padding-top:14px;max-width:1320px}
+.gr-count{margin:14px 0 0;font-weight:300;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .35em}
+.gr-big{font-family:Zodiak,serif;font-weight:300;font-size:clamp(96px,19vw,290px);line-height:.8;letter-spacing:-.05em;color:var(--leaf);font-variant-numeric:lining-nums tabular-nums;min-width:4.2ch}
+.gr-of{padding-top:.35em;font-family:Zodiak,serif;font-size:clamp(24px,3vw,46px);line-height:1.05;letter-spacing:-.01em;max-width:12ch}
+.gr-motto{font-family:Zodiak,serif;font-style:italic;font-size:clamp(20px,2vw,30px);margin-top:16px}
 
-.gr-field{padding-bottom:clamp(40px,5vw,64px)}
+.gr-field{padding:clamp(64px,8vw,110px) 0 clamp(40px,5vw,64px);border-top:1px solid #141414}
+.gr-field-head{margin-bottom:36px}
 .gr-field-box{max-width:1320px;margin:0 auto;padding:0 clamp(20px,4vw,48px);box-sizing:border-box}
 .gr-field canvas{display:block;width:100%}
 .gr-legend{display:flex;flex-wrap:wrap;gap:12px 36px;align-items:center;margin-top:22px;font-family:'General Sans',sans-serif;font-size:15px}
 .gr-legend p{display:flex;align-items:center;gap:10px}
 .gr-legend b{font-family:Zodiak,serif;font-weight:400;font-size:24px}
 .gr-k{display:inline-block;width:12px;height:12px}
-.gr-k-live{background:var(--leaf);border-radius:50%}
-.gr-k-lost{background:#A8432A}
+.gr-k-live{background:var(--leaf);border-radius:50% 50% 50% 50%}
+.gr-k-lost{background:#A8432A;height:4px}
 .gr-k-todo{width:4px;height:4px;background:#8F8B81;margin:0 4px}
 .gr-asat{margin-left:auto;color:#5B574E;font-size:13px;letter-spacing:.04em}
 

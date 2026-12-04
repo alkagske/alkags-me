@@ -98,3 +98,38 @@
   });
 })();
 
+
+/* Speaking page: play a video in place, falling back to the standard thumbnail when no high-resolution one exists. */
+(function () {
+  var lists = document.querySelectorAll('.vids');
+  Array.prototype.forEach.call(lists, function (list) {
+    Array.prototype.forEach.call(list.querySelectorAll('a[data-yt] img'), function (img) {
+      function check() { if (img.naturalWidth && img.naturalWidth <= 120) img.src = img.src.replace('/maxresdefault.jpg', '/hqdefault.jpg'); }
+      if (img.complete) check(); else img.addEventListener('load', check);
+      img.addEventListener('error', function () { if (img.src.indexOf('maxresdefault') > -1) img.src = img.src.replace('/maxresdefault.jpg', '/hqdefault.jpg'); });
+    });
+    list.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[data-yt]');
+      if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      var id = a.getAttribute('data-yt');
+      var holder = a.querySelector('.vid-img');
+      var box = document.createElement('span');
+      box.className = 'vid-on';
+      box.style.display = 'block';
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&playsinline=1&rel=0';
+      f.title = a.querySelector('.vid-t').textContent;
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      box.appendChild(f);
+      var wrap = document.createElement('div');
+      wrap.className = 'vid';
+      wrap.appendChild(box);
+      wrap.appendChild(a.querySelector('.vid-t').cloneNode(true));
+      wrap.appendChild(a.querySelector('.vid-s').cloneNode(true));
+      a.parentNode.replaceChild(wrap, a);
+      f.focus();
+    });
+  });
+})();

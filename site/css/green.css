@@ -1,0 +1,56 @@
+/* The forest page (/green/). Canopy green is this page's own ground; everything else comes from style.css. */
+.gr-bar{background:#1E4D2B}
+.gr-bar .nav{color:#F7F4EC}
+.gr-hero{background:#1E4D2B;color:#F7F4EC}
+.gr-hero-in{display:flex;flex-wrap:wrap;gap:56px;align-items:flex-end;padding-top:clamp(48px,7vw,96px);padding-bottom:clamp(64px,8vw,104px)}
+.gr-hero-copy{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:24px}
+.gr-h1{font-family:Zodiak,serif;font-weight:300;font-size:clamp(48px,7.6vw,118px);line-height:.94;letter-spacing:-.025em;max-width:12ch}
+.gr-lede{font-size:clamp(18px,1.5vw,21px);line-height:1.55;max-width:560px;color:#DCE6DD}
+.gr-btn-line{border:2px solid #F7F4EC;color:#F7F4EC;background:transparent}
+.gr-count{flex:1 1 280px;margin:0;display:flex;flex-direction:column}
+.gr-count div{border-top:1px solid #6F9277;padding:16px 0}
+.gr-count dt{color:#DCE6DD}
+.gr-count dd{margin:6px 0 0}
+.gr-num{font-family:Zodiak,serif;font-weight:300;font-size:clamp(44px,4.4vw,64px);line-height:1;color:#F5C501}
+.gr-num-s{font-size:clamp(28px,2.4vw,36px)}
+
+.gr-why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px 64px;padding-top:clamp(72px,9vw,120px);padding-bottom:clamp(72px,9vw,120px)}
+.gr-why .lbl{grid-column:1/-1}
+.gr-why-body{display:flex;flex-direction:column;gap:20px}
+
+.gr-prog{background:#141414;color:#F7F4EC}
+.gr-prog-in{display:flex;flex-wrap:wrap;gap:56px;align-items:center;padding-top:clamp(72px,9vw,110px);padding-bottom:clamp(72px,9vw,110px)}
+.gr-prog-copy{flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:20px}
+.gr-key{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:12px 24px;font-family:'General Sans',sans-serif;font-size:14px}
+.gr-key li{display:flex;align-items:center;gap:10px}
+.gr-sw{width:16px;height:16px;border:1px solid #6E6B63;box-sizing:border-box;display:inline-block}
+.gr-sw-done{background:#5E9C6A;border-color:#5E9C6A}
+.gr-sw-now{background:#F5C501;border-color:#F5C501}
+.gr-map{flex:1 1 480px;min-width:0;margin:0}
+.gr-acres{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:clamp(3px,.6vw,7px)}
+.gr-acres li{aspect-ratio:1;border:1px solid #4A4842;box-sizing:border-box}
+/* To update the map: the first number is acres planted, the second is planted plus those being planted now. */
+.gr-acres li:nth-child(-n+0){background:#5E9C6A;border-color:#5E9C6A}
+.gr-acres li:nth-child(n+1):nth-child(-n+0){background:#F5C501;border-color:#F5C501}
+
+.gr-people{padding-top:clamp(72px,9vw,120px);padding-bottom:clamp(72px,9vw,120px)}
+.gr-people .h-l{margin:12px 0 40px;max-width:20ch}
+.gr-quotes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.gr-quotes li{border-top:2px solid #141414;padding-top:22px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.gr-quotes blockquote{margin:0;font-family:Zodiak,serif;font-weight:300;font-size:clamp(22px,1.9vw,28px);line-height:1.25}
+.gr-who{display:flex;flex-direction:column;gap:4px}
+.gr-name{font-family:'General Sans',sans-serif;font-weight:500;font-size:16px}
+.gr-role{font-size:15px;color:#5B574E}
+.gr-also{margin-top:40px;color:#5B574E}
+
+.gr-support{background:#1E4D2B;color:#F7F4EC}
+.gr-support-in{display:flex;flex-direction:column;gap:36px;align-items:flex-start;padding-top:clamp(72px,9vw,120px);padding-bottom:clamp(72px,9vw,120px)}
+.gr-support .h-xl{max-width:16ch;margin-top:12px}
+.gr-ways{list-style:none;margin:0;padding:0;width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.gr-ways li{border-top:1px solid rgba(247,244,236,.35);padding-top:18px}
+.gr-ways p{margin:0;color:#DCE6DD;font-size:16px;line-height:1.55}
+
+@media (max-width:900px){
+.gr-why{grid-template-columns:1fr}
+.gr-quotes,.gr-ways{grid-template-columns:1fr;gap:28px}
+}

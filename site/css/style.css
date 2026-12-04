@@ -224,14 +224,13 @@ figcaption{font-family:'General Sans',sans-serif;font-weight:500;font-size:14px;
 .screen-more{display:flex;gap:28px;margin:0}
 .screen-more a{font-family:'General Sans',sans-serif;font-weight:500;font-size:16px;color:#141414;text-decoration:none;border-bottom:1px solid #141414;padding:12px 0 4px}
 .reels{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-.reel{display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:9/16;padding:26px 22px;box-sizing:border-box;text-decoration:none;transition:transform .3s}
-.reel:hover{transform:translateY(-4px)}
+.reel{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;aspect-ratio:9/16;padding:22px 20px;box-sizing:border-box;text-decoration:none;color:#F7F4EC;background:#141414;overflow:hidden}
+.reel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.reel::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(20,20,20,.95) 0%,rgba(20,20,20,.7) 32%,rgba(20,20,20,0) 62%)}
+.reel:hover img{transform:scale(1.04)}
 .reel:focus-visible{outline:2px solid #A8432A;outline-offset:4px}
-.reel-t{font-family:Zodiak,serif;font-weight:300;font-size:clamp(24px,2.1vw,32px);line-height:1.12;letter-spacing:-.01em}
-.reel-w{font-family:'General Sans',sans-serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;padding-top:12px;border-top:1px solid currentColor}
-.v-ink{background:#141414;color:#F7F4EC}.v-ink .reel-w{color:#F5C501}
-.v-ch{background:#0F3D4A;color:#F7F4EC}
-.v-lat{background:#A8432A;color:#F7F4EC}
-.v-sun{background:#EAAA17;color:#141414}
-@media (max-width:900px){.reels{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.reel{aspect-ratio:4/5;padding:20px 16px}.reel-t{font-size:22px}.screen-head{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){.reel{transition:none}}
+.reel-t,.reel-w{position:relative;z-index:1}
+.reel-t{font-family:Zodiak,serif;font-weight:300;font-size:clamp(22px,1.9vw,28px);line-height:1.12;letter-spacing:-.01em}
+.reel-w{font-family:'General Sans',sans-serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;padding-top:12px;border-top:1px solid rgba(247,244,236,.5);color:#F5C501}
+@media (max-width:900px){.reels{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.reel{padding:16px 14px}.reel-t{font-size:19px}.screen-head{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.reel img{transition:none}}

@@ -4,7 +4,8 @@
   var seed = 11;
   function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
   function ease(t) { t = t < 0 ? 0 : t > 1 ? 1 : t; return 1 - Math.pow(1 - t, 3); }
-  var LEAVES = ['#1E4D2B', '#2C6337', '#3B7A44', '#24572F', '#4E8A4F'];
+  var INK = '#141414';
+  var LEAVES = ['#3B7A44', '#4E8A4F', '#5E9A55', '#457F48', '#6BA35C'];
 
   /* One tree. kind 0 broad canopy, 1 tall narrow (casuarina), 2 layered (neem), 3 open crown (moringa). */
   function tree(ctx, x, y, h, kind, t, col, sway) {
@@ -12,7 +13,7 @@
     if (g <= 0) return;
     var th = h * (kind === 1 ? .32 : .5) * g, tw = Math.max(h * .045, .8);
     var lean = (sway || 0) * h * .04;
-    ctx.strokeStyle = '#4A3526'; ctx.lineWidth = tw; ctx.lineCap = 'round';
+    ctx.strokeStyle = col === INK ? INK : '#4A3526'; ctx.lineWidth = tw; ctx.lineCap = 'round';
     ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x, y - th * .6, x + lean * .6, y - th); ctx.stroke();
     if (c <= 0) return;
     var cx = x + lean, cy = y - th, s = h * c;
@@ -28,11 +29,6 @@
     } else {
       b(cx, cy - s * .3, s * .24, s * .2); b(cx - s * .17, cy - s * .12, s * .17, s * .13); b(cx + s * .17, cy - s * .12, s * .17, s * .13);
     }
-  }
-  function stump(ctx, x, y, h) {
-    ctx.strokeStyle = '#A8432A'; ctx.lineWidth = Math.max(h * .06, 1); ctx.lineCap = 'round';
-    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y - h * .22); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(x - h * .12, y); ctx.lineTo(x + h * .12, y); ctx.stroke();
   }
   function fit(cv, w, h) {
     var d = Math.min(window.devicePixelRatio || 1, 2);
@@ -106,8 +102,7 @@
         var c = i % cols, r = (i / cols) | 0, x = (c + .5) * cw, y = (r + 1) * cw * 1.15 - cw * .12, h = cw * 1.05 * cells[i].v;
         if (i < PL) {
           var t = (s - (i / PL) * 2.2 - cells[i].j * .3) / .7;
-          if (lostAt[i]) { if (t > .6) stump(ctx, x, y, h); }
-          else tree(ctx, x, y, h, cells[i].k, t, cells[i].c, 0);
+          tree(ctx, x, y, h, cells[i].k, t, lostAt[i] ? INK : cells[i].c, 0);
         } else {
           ctx.fillStyle = 'rgba(20,20,20,.28)'; ctx.fillRect(x - .9, y - 1.8, 1.8, 1.8);
         }

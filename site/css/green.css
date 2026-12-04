@@ -19,7 +19,7 @@
 .gr-legend b{font-family:Zodiak,serif;font-weight:400;font-size:24px}
 .gr-k{display:inline-block;width:12px;height:12px}
 .gr-k-live{background:var(--leaf);border-radius:50% 50% 50% 50%}
-.gr-k-lost{background:#A8432A;height:4px}
+.gr-k-lost{background:#141414;border-radius:50%}
 .gr-k-todo{width:4px;height:4px;background:#8F8B81;margin:0 4px}
 .gr-asat{margin-left:auto;color:#5B574E;font-size:13px;letter-spacing:.04em}
 

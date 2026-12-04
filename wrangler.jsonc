@@ -2,6 +2,9 @@
   "name": "alkags-me",
   "main": "worker.js",
   "compatibility_date": "2026-11-01",
+  // Keep the variables Al sets in the Cloudflare dashboard (BOOKING_TO, BOOKING_FROM) when Git builds deploy.
+  "keep_vars": true,
+  "routes": [{ "pattern": "alkags.me", "custom_domain": true }],
   "assets": {
     "directory": "./site",
     "binding": "ASSETS",

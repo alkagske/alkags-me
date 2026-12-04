@@ -70,3 +70,31 @@
     });
   }
 })();
+
+/* On screen: play a YouTube Short in place, and use the square-cornered cover if the tall one is not ready yet. */
+(function () {
+  var list = document.querySelector('.reels');
+  if (!list) return;
+  Array.prototype.forEach.call(list.querySelectorAll('a[data-yt] img'), function (img) {
+    function check() { if (img.naturalWidth && img.naturalWidth <= 120) img.src = img.src.replace('/oar2.jpg', '/hqdefault.jpg'); }
+    if (img.complete) check(); else img.addEventListener('load', check);
+  });
+  list.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-yt]');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    var id = a.getAttribute('data-yt');
+    var title = a.querySelector('.reel-t') ? a.querySelector('.reel-t').textContent : 'Video';
+    var box = document.createElement('div');
+    box.className = 'reel reel-on';
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&playsinline=1&rel=0';
+    f.title = title;
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    box.appendChild(f);
+    a.parentNode.replaceChild(box, a);
+    f.focus();
+  });
+})();
+

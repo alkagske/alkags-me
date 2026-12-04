@@ -341,3 +341,5 @@ figcaption{font-family:'General Sans',sans-serif;font-weight:500;font-size:14px;
 .sp-btn{margin-top:40px}
 @media (max-width:900px){.vids,.vids-feature{grid-template-columns:1fr;gap:32px}}
 @media (prefers-reduced-motion:reduce){.vid-img img{transition:none}}
+.sp-sec .reels-all{gap:28px 20px}
+.sp-sec .reels-all .reel:focus-visible{outline-color:#A8432A}

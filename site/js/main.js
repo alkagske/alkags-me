@@ -72,9 +72,7 @@
 })();
 
 /* On screen: play a YouTube Short in place, and use the square-cornered cover if the tall one is not ready yet. */
-(function () {
-  var list = document.querySelector('.reels');
-  if (!list) return;
+Array.prototype.forEach.call(document.querySelectorAll('.reels'), function (list) {
   Array.prototype.forEach.call(list.querySelectorAll('a[data-yt] img'), function (img) {
     function check() { if (img.naturalWidth && img.naturalWidth <= 120) img.src = img.src.replace('/oar2.jpg', '/hqdefault.jpg'); }
     if (img.complete) check(); else img.addEventListener('load', check);

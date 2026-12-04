@@ -70,3 +70,17 @@ export async function homepage(request, env, ctx) {
   res.headers.set('Cache-Control', 'private, no-cache');
   return res;
 }
+
+// The speaking page shows the whole "My Updates" playlist, newest first, as YouTube lists it in the feed.
+export async function speaking(request, env, ctx) {
+  const page = await env.ASSETS.fetch(request);
+  const type = page.headers.get('Content-Type') || '';
+  if (!page.ok || !type.includes('text/html')) return page;
+  const all = await list(ctx);
+  const out = new HTMLRewriter()
+    .on('ul.reels-all', { element(el) { el.setInnerContent(all.map(card).join('\n'), { html: true }); } })
+    .transform(page);
+  const res = new Response(out.body, out);
+  res.headers.set('Cache-Control', 'public, max-age=300');
+  return res;
+}

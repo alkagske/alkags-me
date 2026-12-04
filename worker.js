@@ -4,7 +4,7 @@
  * The homepage passes through here so each visit gets a fresh pick of videos (see videos.js).
  */
 import { onRequestPost, onRequest } from './functions/api/book.js';
-import { homepage } from './videos.js';
+import { homepage, speaking } from './videos.js';
 
 export default {
   async fetch(request, env, ctx) {
@@ -13,6 +13,7 @@ export default {
       return request.method === 'POST' ? onRequestPost({ request, env, ctx }) : onRequest({ request, env, ctx });
     }
     if ((url.pathname === '/' || url.pathname === '/index.html') && request.method === 'GET') return homepage(request, env, ctx);
+    if ((url.pathname === '/speaking/' || url.pathname === '/speaking/index.html') && request.method === 'GET') return speaking(request, env, ctx);
     return env.ASSETS.fetch(request);
   },
 };

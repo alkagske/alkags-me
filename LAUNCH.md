@@ -1,6 +1,6 @@
 # Launching alkags.me
 
-Status on 1 December 2026: the site is built and tested locally. It is not in a Git repository yet and nothing is deployed.
+Status on 4 December 2026: the code is at github.com/alkagske/alkags-me and Cloudflare deploys it as a Worker, alkags-me, at https://alkags-me.al-kags.workers.dev. `wrangler.jsonc` and `worker.js` tell Cloudflare to serve `site/` as static files and to send `/api/book` to the booking code in `functions/api/book.js`. Each push to main redeploys.
 
 ## What is in the build
 
@@ -24,7 +24,7 @@ Literata is now served from the site itself, so the pages make no requests to Go
 1. Put this folder in a GitHub repository (suggested name `alkags-me`, private).
 2. In Cloudflare: Workers & Pages, Create, Pages, Connect to Git, and pick the repository.
 3. Build settings: framework preset **None**, build command **empty**, build output directory **`site`**, root directory **empty** (the repository root, so that `functions/` is found).
-4. Under Settings, Variables and secrets, add:
+4. Under the Worker's Settings, Variables and Secrets, add:
    - `RESEND_API_KEY` (secret), from resend.com, after verifying alkags.me as a sending domain there.
    - `BOOKING_TO`, the address that receives bookings.
    - `BOOKING_FROM`, for example `alkags.me <bookings@alkags.me>`.

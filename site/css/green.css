@@ -36,7 +36,7 @@
 .gr-signs p{font-family:Zodiak,serif;font-weight:300;font-size:clamp(24px,2.3vw,32px);line-height:1.18}
 
 .gr-acres{padding-top:clamp(64px,8vw,120px);padding-bottom:clamp(64px,8vw,120px)}
-.gr-deeds{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.gr-deeds{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
 .gr-deed{border:1px solid #141414;padding:22px 20px 26px;display:flex;flex-direction:column;gap:10px;background:#FFFDF7;position:relative}
 .gr-deed::after{content:"";position:absolute;inset:6px;border:1px solid rgba(20,20,20,.18);pointer-events:none}
 .gr-deed-no{font-family:'General Sans',sans-serif;font-weight:500;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#A8432A}

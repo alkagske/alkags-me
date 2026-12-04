@@ -122,4 +122,16 @@
     whenSeen(fc, function (instant) { if (instant) { done = true; fdraw(99); } else requestAnimationFrame(fframe); });
     var ft; window.addEventListener('resize', function () { clearTimeout(ft); ft = setTimeout(fsize, 150); });
   }
+  /* The films: silent loops that play only while on screen. With reduced motion, or without the script, they keep their controls and wait. */
+  if (!still && 'IntersectionObserver' in window) {
+    var vids = document.querySelectorAll('.gr-vid');
+    var vo = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var v = e.target;
+        if (e.isIntersecting) { v.preload = 'auto'; var pr = v.play(); if (pr && pr.catch) pr.catch(function () { v.controls = true; }); }
+        else if (!v.paused) v.pause();
+      });
+    }, { threshold: .25 });
+    for (var vi = 0; vi < vids.length; vi++) { vids[vi].controls = false; vo.observe(vids[vi]); }
+  }
 })();

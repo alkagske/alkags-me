@@ -77,7 +77,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 figcaption{font-family:'General Sans',sans-serif;font-weight:500;font-size:14px;margin-top:12px}
 .talks{display:flex;flex-wrap:wrap;gap:56px;padding-top:clamp(80px,10vw,130px);padding-bottom:clamp(80px,10vw,130px)}
 .talks-head{flex:1 1 320px;display:flex;flex-direction:column;gap:20px;align-items:flex-start}
-.topics{flex:2 1 560px;list-style:none;counter-reset:t;border-bottom:1px solid #141414}
+.talks-photo{display:block;width:100%;margin-top:16px}
+.talks-photo img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 40%}
+.topics{align-self:flex-start;flex:2 1 560px;list-style:none;counter-reset:t;border-bottom:1px solid #141414}
 .topics li{counter-increment:t;border-top:1px solid #141414}
 .topics a{display:grid;grid-template-columns:56px 1fr;gap:4px 16px;padding:26px 0;color:#141414;text-decoration:none}
 .topics a::before{content:"0" counter(t);font-family:'General Sans',sans-serif;font-size:14px;font-weight:500;color:#A8432A;padding-top:10px;grid-row:span 2}

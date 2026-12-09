@@ -349,3 +349,15 @@ figcaption{font-family:'General Sans',sans-serif;font-weight:500;font-size:14px;
 @media (prefers-reduced-motion:reduce){.vid-img img{transition:none}}
 .sp-sec .reels-all{gap:28px 20px}
 .sp-sec .reels-all .reel:focus-visible{outline-color:#A8432A}
+/* speaking: featured latest talk on the dark stage band */
+.sp-lead{padding-top:clamp(36px,4vw,56px)}
+.sp-lead .lbl{margin:0 0 18px}
+.vids-lead{display:block}
+.vid-lead{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);grid-template-rows:1fr auto auto;column-gap:clamp(28px,3vw,48px);row-gap:14px;color:#F7F4EC}
+.vid-lead .vid-img,.vid-lead .vid-on{grid-column:1;grid-row:1 / 4}
+.vid-lead .vid-t{grid-column:2;grid-row:2;align-self:end;margin:0;font-size:clamp(30px,3vw,46px);line-height:1.1;color:#F7F4EC}
+.vid-lead .vid-s{grid-column:2;grid-row:3;color:#F5C501;line-height:1.6}
+.vid-lead:hover .vid-t{color:#F5C501}
+.vid-lead:focus-visible{outline-color:#F5C501}
+.vid-lead .vid-play{font-size:13px;padding:14px 22px;left:20px;bottom:20px}
+@media (max-width:900px){.vid-lead{display:flex;flex-direction:column;gap:10px}.vid-lead .vid-t{margin-top:8px;font-size:clamp(26px,7vw,34px)}}

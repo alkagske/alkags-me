@@ -122,7 +122,7 @@ Array.prototype.forEach.call(document.querySelectorAll('.reels'), function (list
       f.allowFullscreen = true;
       box.appendChild(f);
       var wrap = document.createElement('div');
-      wrap.className = 'vid';
+      wrap.className = a.className;
       wrap.appendChild(box);
       wrap.appendChild(a.querySelector('.vid-t').cloneNode(true));
       wrap.appendChild(a.querySelector('.vid-s').cloneNode(true));

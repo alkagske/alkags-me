@@ -47,14 +47,10 @@
 /media-elements / 301
 /logo-on-top-header/ / 301
 /logo-on-top-header / 301
-/contact/ /#book 301
-/contact /#book 301
-/contact-2/ /#book 301
-/contact-2 /#book 301
+/contact-2/ /contact/ 301
+/contact-2 /contact/ 301
 /projects/ /#work 301
 /projects /#work 301
-/blog/ https://akags.substack.com/ 301
-/blog https://akags.substack.com/ 301
 /blog-2/ https://akags.substack.com/ 301
 /blog-2 https://akags.substack.com/ 301
 /poetry/ https://akags.substack.com/archive 301

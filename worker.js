@@ -5,6 +5,7 @@
  */
 import { onRequestPost, onRequest } from './functions/api/book.js';
 import { homepage, speaking } from './videos.js';
+import { blog } from './blog.js';
 
 export default {
   async fetch(request, env, ctx) {
@@ -14,6 +15,7 @@ export default {
     }
     if ((url.pathname === '/' || url.pathname === '/index.html') && request.method === 'GET') return homepage(request, env, ctx);
     if ((url.pathname === '/speaking/' || url.pathname === '/speaking/index.html') && request.method === 'GET') return speaking(request, env, ctx);
+    if ((url.pathname === '/blog/' || url.pathname === '/blog/index.html') && request.method === 'GET') return blog(request, env, ctx);
     return env.ASSETS.fetch(request);
   },
 };

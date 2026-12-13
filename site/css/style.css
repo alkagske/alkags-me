@@ -361,3 +361,14 @@ figcaption{font-family:'General Sans',sans-serif;font-weight:500;font-size:14px;
 .vid-lead:focus-visible{outline-color:#F5C501}
 .vid-lead .vid-play{font-size:13px;padding:14px 22px;left:20px;bottom:20px}
 @media (max-width:900px){.vid-lead{display:flex;flex-direction:column;gap:10px}.vid-lead .vid-t{margin-top:8px;font-size:clamp(26px,7vw,34px)}}
+/* Blog and Contact pages */
+.posts-wrap{padding-top:clamp(56px,7vw,96px);padding-bottom:clamp(72px,9vw,120px)}
+.posts{list-style:none;margin:0;padding:0;border-top:1px solid rgba(20,20,20,.18)}
+.post a{display:grid;grid-template-columns:200px 1fr;gap:8px 32px;align-items:baseline;padding:26px 0;border-bottom:1px solid rgba(20,20,20,.18);color:#141414;text-decoration:none;min-height:44px}
+.post-t{font-family:Zodiak,serif;font-weight:300;font-size:clamp(24px,2.4vw,34px);line-height:1.15}
+.post-s{grid-column:2;font-size:17px;line-height:1.55;color:#4a4740;max-width:640px}
+.post a:hover .post-t{color:#A8432A}
+.post a:focus-visible{outline:2px solid #A8432A;outline-offset:4px}
+.posts-more{margin-top:40px}
+.book-page{min-height:60vh}
+@media (max-width:900px){.post a{grid-template-columns:1fr}.post-s{grid-column:1}}
